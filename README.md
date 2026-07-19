@@ -26,30 +26,7 @@ Một **Orchestrator Agent** điều phối 4 **sub-agent** chuyên trách, mỗ
 dùng đúng 1-2 tool riêng, rồi tổng hợp thành một báo cáo phân tích tiếng Việt
 duy nhất kèm gợi ý quản trị rủi ro (paper trading only):
 
-```mermaid
-flowchart TD
-    U[Người dùng: "Phân tích BTC/USDT"] --> R[Orchestrator Agent]
-    R --> M[Market Data Agent]
-    R --> T[Technical Analysis Agent]
-    R --> S[Sentiment Agent]
-    R --> K[Risk Guardrail Agent]
 
-    M -->|get_ohlcv, get_current_price| BX[(Binance Public API<br/>+ fallback mô phỏng)]
-    T -->|compute_indicators| M
-    S -->|get_market_sentiment| NEWS[(RSS tin tức crypto<br/>+ fallback mẫu)]
-    K -->|calculate_position_size<br/>open_paper_trade| PF[(Portfolio ảo<br/>portfolio_state.json)]
-    K -.->|assert_paper_trading_only| GUARD{{"🔒 Guardrail:<br/>chặn mọi lệnh thật"}}
-
-    M --> R
-    T --> R
-    S --> R
-    K --> R
-    R --> OUT[Báo cáo tổng hợp<br/>+ disclaimer]
-
-    MCP[[MCP Server<br/>mcp_server.py]] -.exposes cùng tool.-> BX
-    MCP -.-> NEWS
-    MCP -.-> PF
-```
 
 ### Tại sao cần agent (thay vì 1 script gọi API)?
 
